@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人长期学习路线 · Long-Term Learning Roadmap</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .tab-active {
+      background-color: #0F172A;
+      color: #FFFFFF;
+    }
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
+          <i data-lucide="compass" class="w-4 h-4"></i>
+        </div>
+        <div class="truncate">
+          <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base">个人长期学习路线</span>
+          <span class="hidden md:inline-block text-xs text-slate-400 ml-2 font-normal">Knowledge System & Roadmap</span>
+        </div>
+      </div>
+
+      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
+        <a href="#overview" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">概览与时间</a>
+        <a href="#sec-languages" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">01 语言</a>
+        <a href="#sec-science" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">02 理科</a>
+        <a href="#sec-cs-exam" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">03 自考计科</a>
+        <a href="#sec-dev" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">04 开发技术</a>
+        <a href="#sec-certs" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">05 职业资格</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-reset-progress" type="button" title="重置本地学习进度" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
+          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+          <span class="hidden sm:inline">重置</span>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile quick nav -->
+    <div class="lg:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium text-slate-600">
+      <a href="#overview" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">概览</a>
+      <a href="#sec-languages" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">01 语言</a>
+      <a href="#sec-science" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">02 理科</a>
+      <a href="#sec-cs-exam" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">03 自考计科</a>
+      <a href="#sec-dev" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">04 开发技术</a>
+      <a href="#sec-certs" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">05 职业资格</a>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+
+    <!-- Hero & Daily Time Allocator -->
+    <section id="overview" class="scroll-mt-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+        <!-- Left Intro Card -->
+        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
+              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+              <span>个人知识体系与长期演进规划</span>
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
+              主线持续深入，兴趣逐步展开
+            </h1>
+            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
+              明确方向与先后次序，避免同时铺开过多方向导致精力分散。以每天 <strong class="text-slate-900 font-semibold">1 至 2 小时</strong> 的可持续投入，让有限的时间沉淀为扎实的底层能力与长期复利。
+            </p>
+          </div>
+
+          <!-- Summary KPI Grid -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-100">
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-xs text-slate-500">长期方向</div>
+              <div class="text-xl font-bold text-slate-900 mt-0.5">5 大板块</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-xs text-slate-500">语言梯队</div>
+              <div class="text-xl font-bold text-indigo-600 mt-0.5">7 门语言</div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-xs text-slate-500">自考学分进度</div>
+              <div class="text-xl font-bold text-emerald-600 mt-0.5"><span id="kpi-credits">0</span><span class="text-xs font-normal text-slate-400"> / 74</span></div>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
+              <div class="text-xs text-slate-500">技术栈掌握</div>
+              <div class="text-xl font-bold text-sky-600 mt-0.5"><span id="kpi-tech">0</span><span class="text-xs font-normal text-slate-400"> / 12</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Daily Time Allocator -->
+        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
+                <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                每日学习时间分配器
+              </h2>
+              <span id="daily-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">90 分钟/天</span>
+            </div>
+
+            <!-- Slider -->
+            <div class="mb-4">
+              <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+                <span>最低保持 (60m)</span>
+                <span>标准投入 (90m)</span>
+                <span>充裕投入 (120m)</span>
+              </div>
+              <input id="time-slider" type="range" min="60" max="120" step="15" value="90" class="w-full accent-indigo-600 cursor-pointer" />
+            </div>
+
+            <!-- Mode Selector -->
+            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mb-5">
+              <button type="button" data-mode="focus" class="mode-btn tab-active py-1.5 px-2 rounded-lg text-xs font-medium transition">主线深耕期</button>
+              <button type="button" data-mode="balanced" class="mode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">均衡推进期</button>
+              <button type="button" data-mode="exam" class="mode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">自考/软考期</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+            <div class="relative h-44">
+              <canvas id="timeChart"></canvas>
+            </div>
+            <div id="time-breakdown" class="space-y-2 text-xs">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-1.5">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+            <span>保护机制：无论处于何种模式或时间再紧张，优先保障 <strong>P1 英语</strong> 每天至少 25 分钟的连续输入。</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Language Learning -->
+    <section id="sec-languages" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-indigo-600">Section 01 · 语言学习</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">阅读与内容理解导向的多语梯队</h2>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+            <strong>核心策略：</strong>除英语外，其余语言均以“看懂原文、理解内容”为首要目标，不强求听力与口语输出。利用已掌握语言的词汇与语法迁移效应，按优先级阶梯推进。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="lang-filters">
+          <button type="button" data-filter="all" class="lang-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部 (7)</button>
+          <button type="button" data-filter="core" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">主线与长期 (P1-P2)</button>
+          <button type="button" data-filter="expand" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">兴趣拓展 (P3-P7)</button>
+        </div>
+      </div>
+
+      <!-- Language Cards Grid -->
+      <div id="language-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 02: Science Foundations -->
+    <section id="sec-science" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold tracking-wider uppercase text-emerald-600">Section 02 · 理科基础</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">K-12 大学前理科教材全覆盖</h2>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+          <strong>学习理念：</strong>系统重温并完成<strong>数学、物理、化学、生物</strong>四大学科从小学到高中的全部教材体系，补齐数理逻辑与自然科学底层拼图，为高等数学、算法与系统工程奠定直觉基础。
+        </p>
+      </div>
+
+      <div id="science-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 03: Self-Taught CS (080901) -->
+    <section id="sec-cs-exam" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-amber-600">Section 03 · 学历与学科体系</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">自考《计算机科学与技术》（080901）课程全景</h2>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+            完整梳理专业代码 <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">080901</code> 本科段核心课程（共 14 门必考课、74 学分，含毕业设计及非理工科专科加考科目）。点击状态按钮可记录个人考证进度。
+          </p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 min-w-[220px]">
+          <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+            <span>已修学分进度</span>
+            <span id="cs-progress-text" class="font-bold text-slate-900">0 / 74 学分 (0%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div id="cs-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Category Filter Tabs for CS Courses -->
+      <div class="flex flex-wrap items-center gap-2" id="cs-filters">
+        <button type="button" data-cat="all" class="cs-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部课程</button>
+        <button type="button" data-cat="core" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">专业核心理论</button>
+        <button type="button" data-cat="lang" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">程序设计</button>
+        <button type="button" data-cat="math" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">数学与公共基础</button>
+        <button type="button" data-cat="extra" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">毕业设计与加考</button>
+      </div>
+
+      <!-- Responsive Course Table -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+                <th class="py-3.5 px-4">课程代码</th>
+                <th class="py-3.5 px-4">课程名称</th>
+                <th class="py-3.5 px-4">类别</th>
+                <th class="py-3.5 px-4 text-center">学分</th>
+                <th class="py-3.5 px-4">实践/备注</th>
+                <th class="py-3.5 px-4 text-right">学习状态</th>
+              </tr>
+            </thead>
+            <tbody id="cs-course-tbody" class="divide-y divide-slate-100">
+              <!-- Populated by JS -->
+            </tbody>
+          </table>
+        </div>
+        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <span>注：以上课程代码与学分参考典型省市（如上海/广东）080901 考试计划；2026年起部分省市新计划对个别公共课或选考课有微调，报考请以当地教育考试院最新公告为准。</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Development Technologies -->
+    <section id="sec-dev" class="scroll-mt-24 space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div>
+          <span class="text-xs font-bold tracking-wider uppercase text-sky-600">Section 04 · 工程与开发技术</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">全栈工程能力与技术栈矩阵</h2>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+            围绕操作系统、前端工程、多语言后端生态与企业级数据库四大维度组织，避免盲目追新，按项目与架构需求逐个击破。
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5" id="dev-filters">
+          <button type="button" data-dev="all" class="dev-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部 (12)</button>
+          <button type="button" data-dev="system" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">系统与底层</button>
+          <button type="button" data-dev="frontend" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Web 前端</button>
+          <button type="button" data-dev="backend" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">后端与生态</button>
+          <button type="button" data-dev="db" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">数据库</button>
+        </div>
+      </div>
+
+      <div id="dev-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+    <!-- Section 05: Professional Certifications -->
+    <section id="sec-certs" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-slate-200 pb-4">
+        <span class="text-xs font-bold tracking-wider uppercase text-rose-600">Section 05 · 职业资格证书</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">软考高级：以考促学，反哺工程实践</h2>
+        <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+          优先选择能够实质性促进计算机基础知识沉淀与实际工作架构能力提升的高含金量资格考试。软考高级无需逐级报考，机考形式（综合知识与案例分析连考 240 分钟，论文 120 分钟），近年通常一年开考两次。
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Cert 1: 系统分析师 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/70">软考高级 · 偏需求与系统分析</span>
+              <span class="text-xs text-slate-400 font-medium">3 科联考</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">系统分析师</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              侧重信息系统的全生命周期规划、业务需求工程、可行性分析、系统建模与综合解决方案设计，适合打通“业务问题 → 技术抽象”的桥梁。
+            </p>
+            <div class="mt-5 space-y-2.5 text-xs text-slate-700">
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                <span><strong>综合知识（75道单选）：</strong>涵盖计算机基础、软件工程、需求分析、企业信息化、数学与经济管理及专业英语。</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                <span><strong>案例分析（5选3）：</strong>考察系统规划、需求建模（UML/DFD）、数据库设计与嵌入式/Web 应用分析。</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+                <span><strong>论文写作（4选1）：</strong>结合真实项目经验，论述系统分析方法、需求管理或系统演进策略。</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">能力反哺：需求抽象与复杂业务建模</span>
+            <span class="font-semibold text-rose-600">与自考“软件工程”高度协同</span>
+          </div>
+        </div>
+
+        <!-- Cert 2: 系统架构设计师 -->
+        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-3 mb-4">
+              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">软考高级 · 偏技术架构与高可用</span>
+              <span class="text-xs text-slate-400 font-medium">3 科联考</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">系统架构设计师</h3>
+            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+              侧重分布式系统、高并发/高可用架构、数据库与缓存选型、软件架构风格（微服务/事件驱动）及非功能性质量属性权衡，技术深度要求极高。
+            </p>
+            <div class="mt-5 space-y-2.5 text-xs text-slate-700">
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                <span><strong>综合知识（75道单选）：</strong>深入计算机组成与体系结构、操作系统、网络、信息安全及架构设计理论。</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                <span><strong>案例分析（5选3）：</strong>聚焦软件架构评估、分布式事务/缓存、NoSQL 与关系型数据库设计及 Web 架构。</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+                <span><strong>论文写作（4选1）：</strong>围绕架构风格、负载均衡、微服务治理或系统可靠性设计展开深度论述。</span>
+              </div>
+            </div>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
+            <span class="text-slate-500">能力反哺：全栈架构决策与系统权衡</span>
+            <span class="font-semibold text-indigo-600">与开发技术栈及计科核心课无缝衔接</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>个人长期学习路线规划 · 每天 1–2 小时可持续复利</div>
+      <div class="flex items-center gap-4">
+        <span>本地进度自动保存于浏览器</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Reset Confirmation Modal -->
+  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
+      <h3 class="font-bold text-slate-900 text-base">确认重置本地进度？</h3>
+      <p class="text-xs text-slate-600 mt-2 leading-relaxed">这将清空你勾选的理科阶段、自考课程状态以及开发技术栈掌握记录，恢复为初始状态。</p>
+      <div class="mt-5 flex justify-end gap-2">
+        <button id="btn-cancel-reset" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition">取消</button>
+        <button id="btn-do-reset" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 transition">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA DEFINITIONS ====================
+    const LANGUAGES = [
+      {
+        id: 'en',
+        rank: 'P1',
+        tier: 'core',
+        badge: '第一优先级 · 核心主线',
+        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        name: '英语 (English)',
+        targetMode: '听、说、读、写全面应用（重点突破专业阅读与听力）',
+        purpose: '获取全球一手计算机技术文档、学术论文、开源社区讨论与国际前沿资讯的必备工具，也是所有后续规划的底层杠杆。',
+        path: '高频词汇巩固 → 计算机/理工长难句精读 → 每日技术英文原版阅读与播客泛听。',
+        accumulation: '词根词缀 + 语境生词本；每天精读 1 篇英文技术博客或官方文档章节，配合英文原声视频保持语感。',
+        originals: 'MDN / 官方框架文档、O’Reilly 原版技术书、MIT/Stanford 公开课资料、Hacker News 与英文播客。',
+        advantage: '全球学习资源最丰富、质量最高，且在日常编程与技术检索中具备高频实战机会，能实现“学用一体”。'
+      },
+      {
+        id: 'ja',
+        rank: 'P2',
+        tier: 'core',
+        badge: '第二优先级 · 长期投入',
+        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+        name: '日语 (日本語)',
+        targetMode: '仅要求阅读与内容理解（不强求口语输出）',
+        purpose: '直接阅读日文技术书籍、优质图解科普、人文社科读物及 ACG 原版作品与资讯。',
+        path: '五十音图 → 核心语法框架（助词与动词变形） → 借助浏览器划词工具进入大量原版泛读。',
+        accumulation: '集中记忆常用汉字音训读规律与高频接续词，在轻小说、技术入门书与日文博客中积累阅读量。',
+        originals: '日文图解类技术/数学普及书、日文维基百科、日本软件工程博客（如 Zenn / Qiita）与原版漫画小说。',
+        advantage: '【汉语母语优势】日语存在海量汉字词与相近的书面表达习惯，汉语母语者在识别词义与快速跳读上具有天然优势。'
+      },
+      {
+        id: 'ko',
+        rank: 'P3',
+        tier: 'expand',
+        badge: '第三优先级 · 兴趣拓展',
+        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        name: '韩语 (한국어)',
+        targetMode: '仅要求阅读与内容理解',
+        purpose: '拓展东亚语境下的科技资讯、文化内容与原版文章阅读能力。',
+        path: '谚文（韩字）拼读规则（数天即可掌握） → 基础助词与终结词尾 → 汉字词对应记忆与短文阅读。',
+        accumulation: '利用“韩语汉字词 ↔ 汉语/日语汉字词”的语音映射规律批量扩充词汇，配合韩文新闻与社区文章阅读。',
+        originals: '韩国技术团队博客、韩文科普读物、原版网漫与社会文化评论。',
+        advantage: '【汉语 + 日语双重迁移优势】约 60% 韩语词汇为汉字词；若已完成日语学习，更能直接迁移 SOV 语序、助词体系与敬语逻辑。'
+      },
+      {
+        id: 'es',
+        rank: 'P4',
+        tier: 'expand',
+        badge: '第四优先级 · 后续探索',
+        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+        name: '西班牙语 (Español)',
+        targetMode: '仅要求阅读与内容理解',
+        purpose: '打开拉美与西班牙语世界的一手资讯、文化文学与跨语种资料视野。',
+        path: '正字法与拼读规则 → 动词变位核心框架 → 同源词识别与双语对照阅读。',
+        accumulation: '重点梳理西语与英语的拉丁同源词（Cognates），结合新闻简报与电子书划词积累动词变位语感。',
+        originals: '西语新闻媒体（El País 等）、西语科普网站与拉美文学简本。',
+        advantage: '【英语迁移优势】完成英语学习后，西语大量高级词汇与英语拉丁词源高度同源，且拼写与发音几乎完全规则。'
+      },
+      {
+        id: 'pt',
+        rank: 'P5',
+        tier: 'expand',
+        badge: '第五优先级 · 远期兴趣',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        name: '葡萄牙语 (Português)',
+        targetMode: '仅要求阅读与内容理解',
+        purpose: '作为罗曼语族的自然延伸，理解巴西与葡语区的技术社区与人文内容。',
+        path: '对比西班牙语差异（拼写与冠词/介词缩合） → 动词变位对照 → 直接切入葡语阅读。',
+        accumulation: '以英语与西班牙语词汇为基础，专注辨析葡语特有的拼写与假朋友词（False Friends）。',
+        originals: '葡语技术博客、巴西媒体报道与葡语文化资料。',
+        advantage: '【英语 + 西班牙语双重迁移】同属罗曼语族，与西语在书面阅读上的词汇相似度极高，入门边际成本极低。'
+      },
+      {
+        id: 'ru',
+        rank: 'P6',
+        tier: 'expand',
+        badge: '第六优先级 · 远期兴趣',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        name: '俄语 (Русский)',
+        targetMode: '仅要求阅读与内容理解',
+        purpose: '接触俄语世界的经典文学、基础数学/物理科普以及东欧计算机技术社区资料。',
+        path: '西里尔字母认读 → 六格变格与动词体（未完成体/完成体）框架 → 借助词典精读短篇。',
+        accumulation: '建立名词变格与词尾变化检索表，通过平行文本（双语对照）逐步熟悉长句结构。',
+        originals: '俄语经典文学原著节选、Habr 技术社区文章与俄语数理科普材料。',
+        advantage: '【印欧语系底蕴 + 兴趣驱动】拥有大量源自希腊/拉丁语的科技国际词汇（与英语相通），且适合作为长线思维体操。'
+      },
+      {
+        id: 'vi',
+        rank: 'P7',
+        tier: 'expand',
+        badge: '第七优先级 · 远期兴趣',
+        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        name: '越南语 (Tiếng Việt)',
+        targetMode: '仅要求阅读与内容理解',
+        purpose: '了解东南亚邻邦文化、历史文献与当代互联网资讯。',
+        path: '国语字（拉丁字母 + 声调符号）识别 → 孤立语语序梳理 → 汉越词高频对应积累。',
+        accumulation: '重点建立“汉越音 ↔ 现代汉语词义”的联想对照，通过新闻标题与短文快速扩展词汇量。',
+        originals: '越南语新闻资讯、历史文化文章与东南亚技术社区内容。',
+        advantage: '【汉语优势】现代越南语“国语字”以拉丁字母拼写越南语语音，历史上吸收了超过 60% 的汉越词，汉语母语者在词汇理解与记忆上依然具备明显优势。'
+      }
+    ];
+
+    const SCIENCES = [
+      {
+        id: 'math',
+        name: '数学',
+        icon: 'sigma',
+        color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+        role: '一切计算机理论、离散数学、高数与算法的基石',
+        stages: [
+          { key: 'math-p', label: '小学数学（算术、几何直观、应用题逻辑）' },
+          { key: 'math-m', label: '初中数学（代数方程、平面几何、函数初步）' },
+          { key: 'math-h', label: '高中数学（集合逻辑、三角、立体几何、解析几何、导数、概率统计）' }
+        ]
+      },
+      {
+        id: 'physics',
+        name: '物理',
+        icon: 'atom',
+        color: 'text-sky-600 bg-sky-50 border-sky-200',
+        role: '理解世界运行规律、电路逻辑与硬件底层的基础',
+        stages: [
+          { key: 'phy-p', label: '小学科学·物理启蒙（声光热力电生活现象）' },
+          { key: 'phy-m', label: '初中物理（力学、光学、热学、欧姆定律与基础电路）' },
+          { key: 'phy-h', label: '高中物理（牛顿力学、能量动量、电磁学、光学与原子物理）' }
+        ]
+      },
+      {
+        id: 'chemistry',
+        name: '化学',
+        icon: 'flask-conical',
+        color: 'text-amber-600 bg-amber-50 border-amber-200',
+        role: '完善物质变化认知与实验科学思维训练',
+        stages: [
+          { key: 'chem-p', label: '小学科学·物质启蒙（物质状态与常见变化）' },
+          { key: 'chem-m', label: '初中化学（元素周期表初步、酸碱盐、基础化学方程式）' },
+          { key: 'chem-h', label: '高中化学（化学反应原理、物质结构、有机化学基础）' }
+        ]
+      },
+      {
+        id: 'biology',
+        name: '生物',
+        icon: 'dna',
+        color: 'text-rose-600 bg-rose-50 border-rose-200',
+        role: '建立生命系统观、遗传信息与生态演化视角',
+        stages: [
+          { key: 'bio-p', label: '小学科学·生命启蒙（动植物与人体基本认知）' },
+          { key: 'bio-m', label: '初中生物（细胞结构、生物圈、人体生理与遗传初步）' },
+          { key: 'bio-h', label: '高中生物（分子与细胞、遗传与进化、稳态与调节）' }
+        ]
+      }
+    ];
+
+    const CS_COURSES = [
+      { code: '03709', name: '马克思主义基本原理概论', cat: 'math', catLabel: '公共基础', credits: 4, note: '全国统考笔试' },
+      { code: '03708', name: '中国近现代史纲要', cat: 'math', catLabel: '公共基础', credits: 2, note: '全国统考笔试' },
+      { code: '00015', name: '英语（二）', cat: 'math', catLabel: '公共基础', credits: 14, note: '与 P1 英语学习完全协同' },
+      { code: '00023', name: '高等数学（工本）', cat: 'math', catLabel: '数学基础', credits: 10, note: '微积分、微分方程等核心数学' },
+      { code: '02197', name: '概率论与数理统计（二）', cat: 'math', catLabel: '数学基础', credits: 3, note: '算法分析与数据科学基础' },
+      { code: '02324', name: '离散数学', cat: 'math', catLabel: '数学基础', credits: 4, note: '数理逻辑、集合、图论与代数结构' },
+      { code: '02331', name: '数据结构', cat: 'core', catLabel: '专业核心', credits: 5, note: '含实践性考核 (04734) 2学分' },
+      { code: '04735', name: '数据库系统原理', cat: 'core', catLabel: '专业核心', credits: 6, note: '含实践性考核 (04736) 2学分' },
+      { code: '02325', name: '计算机系统结构', cat: 'core', catLabel: '专业核心', credits: 4, note: '指令集、流水线与存储体系' },
+      { code: '02326', name: '操作系统', cat: 'core', catLabel: '专业核心', credits: 4, note: '含实践性考核 (02327) 1学分' },
+      { code: '02333', name: '软件工程', cat: 'core', catLabel: '专业核心', credits: 4, note: '含实践性考核 (02334) 1学分' },
+      { code: '04741', name: '计算机网络原理', cat: 'core', catLabel: '专业核心', credits: 4, note: 'TCP/IP、路由与网络协议栈' },
+      { code: '04747', name: 'Java语言程序设计（一）', cat: 'lang', catLabel: '程序设计', credits: 4, note: '含实践性考核 (04748) 1学分' },
+      { code: '04737', name: 'C++程序设计', cat: 'lang', catLabel: '程序设计', credits: 5, note: '含实践性考核 (04738) 2学分' },
+      { code: '10203', name: '计算机及应用毕业设计', cat: 'extra', catLabel: '毕业环节', credits: 0, note: '全部课程合格后完成论文与答辩' },
+      { code: '02318', name: '计算机组成原理（加考）', cat: 'extra', catLabel: '非理工加考', credits: 4, note: '仅非理工类专科毕业生需加考（不计入74总分）' },
+      { code: '04730/31', name: '电子技术基础（三）（加考）', cat: 'extra', catLabel: '非理工加考', credits: 7, note: '含实践 04731；仅非理工类专科毕业生需加考' }
+    ];
+
+    const DEV_TECHS = [
+      { id: 'linux', name: 'Linux 系统学习', group: 'system', groupLabel: '系统与底层', desc: '掌握 Shell 命令行、权限管理、进程调度、文件系统、网络配置与服务器部署运维。' },
+      { id: 'cpp', name: 'C / C++ 语言学习', group: 'system', groupLabel: '系统与底层', desc: '理解指针、内存管理、面向对象与系统级编程，直接呼应自考数据结构与操作系统。' },
+      { id: 'web-trio', name: 'Web 三件套 (HTML/CSS/JS)', group: 'frontend', groupLabel: 'Web 前端', desc: '夯实语义化 HTML、现代 CSS 布局（Flex/Grid）与原生 JavaScript 异步及 DOM 机制。' },
+      { id: 'vue-react', name: 'Vue / React 前端框架', group: 'frontend', groupLabel: 'Web 前端', desc: '掌握组件化开发、状态管理、路由与工程化构建，能独立搭建现代交互式前端应用。' },
+      { id: 'laravel', name: 'Laravel 框架学习', group: 'backend', groupLabel: '后端与生态', desc: '深入 PHP 现代全栈框架：Eloquent ORM、队列、中间件与优雅的 MVC 架构实践。' },
+      { id: 'symfony', name: 'Symfony 框架学习', group: 'backend', groupLabel: '后端与生态', desc: '理解高度解耦的 PHP 企业级组件生态（如 HttpKernel、DI 容器），提升架构抽象能力。' },
+      { id: 'wordpress', name: 'WordPress 源码开发学习', group: 'backend', groupLabel: '后端与生态', desc: '剖析 Hook（Action/Filter）机制、主题与插件开发规范，理解大型开源 CMS 的演进。' },
+      { id: 'python', name: 'Python 语言学习', group: 'backend', groupLabel: '后端与生态', desc: '用于自动化脚本、数据处理、后端服务与后续 AI/科学计算生态的高效工具语言。' },
+      { id: 'java', name: 'Java 语言学习', group: 'backend', groupLabel: '后端与生态', desc: '巩固 JVM 体系、强类型面向对象设计、并发编程与大型企业级后端工程规范。' },
+      { id: 'csharp', name: 'C# 开发语言学习', group: 'backend', groupLabel: '后端与生态', desc: '掌握 .NET 生态、LINQ、异步编程与跨平台应用/服务端开发能力。' },
+      { id: 'mysql', name: 'MySQL 数据库学习', group: 'db', groupLabel: '数据库', desc: '精通 SQL 编写、B+Tree 索引优化、事务隔离级别、锁机制与主从架构基础。' },
+      { id: 'oracle', name: 'Oracle 数据库学习', group: 'db', groupLabel: '数据库', desc: '掌握大型企业级关系型数据库体系结构、PL/SQL、表空间管理与复杂查询调优。' }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'personal_learning_roadmap_v1';
+    const defaultState = {
+      dailyMinutes: 90,
+      mode: 'focus',
+      scienceChecked: {},
+      csStatus: {}, // code -> 'todo' | 'doing' | 'done'
+      devChecked: {}
+    };
+
+    let state = JSON.parse(JSON.stringify(defaultState));
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state = { ...defaultState, ...parsed };
+        }
+      } catch (e) {
+        // Fallback silently in sandboxed environments
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    // ==================== TIME ALLOCATOR & CHART ====================
+    let timeChartInstance = null;
+    const MODE_WEIGHTS = {
+      focus: [
+        { label: '01 英语主线 (P1)', ratio: 0.40, color: '#4F46E5' },
+        { label: '03 自考计算机', ratio: 0.25, color: '#F59E0B' },
+        { label: '04 开发技术实战', ratio: 0.25, color: '#0284C7' },
+        { label: '02 理科 / 01 二外', ratio: 0.10, color: '#10B981' }
+      ],
+      balanced: [
+        { label: '01 语言 (英+日)', ratio: 0.35, color: '#4F46E5' },
+        { label: '02 理科基础', ratio: 0.20, color: '#10B981' },
+        { label: '03 自考计算机', ratio: 0.20, color: '#F59E0B' },
+        { label: '04 开发技术实战', ratio: 0.25, color: '#0284C7' }
+      ],
+      exam: [
+        { label: '01 英语保底 (P1)', ratio: 0.30, color: '#4F46E5' },
+        { label: '03 自考 / 05 软考', ratio: 0.50, color: '#E11D48' },
+        { label: '04 开发技术复盘', ratio: 0.20, color: '#0284C7' }
+      ]
+    };
+
+    function renderTimeAllocator() {
+      const total = Number(state.dailyMinutes) || 90;
+      document.getElementById('daily-total-badge').textContent = `${total} 分钟/天`;
+      document.getElementById('time-slider').value = total;
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        if (btn.dataset.mode === state.mode) {
+          btn.classList.add('tab-active');
+          btn.classList.remove('text-slate-600');
+        } else {
+          btn.classList.remove('tab-active');
+          btn.classList.add('text-slate-600');
+        }
+      });
+
+      const items = MODE_WEIGHTS[state.mode] || MODE_WEIGHTS.focus;
+      const mins = items.map((it, idx) => {
+        if (idx === 0) return Math.max(25, Math.round(total * it.ratio));
+        return Math.round(total * it.ratio);
+      });
+      // Adjust rounding difference on last item
+      const diff = total - mins.reduce((a, b) => a + b, 0);
+      mins[mins.length - 1] = Math.max(5, mins[mins.length - 1] + diff);
+
+      const breakdownEl = document.getElementById('time-breakdown');
+      breakdownEl.innerHTML = items.map((it, i) => `
+        <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-0">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.color}"></span>
+            <span class="text-slate-700 truncate">${it.label}</span>
+          </div>
+          <span class="font-bold text-slate-900 shrink-0">${mins[i]} 分钟</span>
+        </div>
+      `).join('');
+
+      const ctx = document.getElementById('timeChart').getContext('2d');
+      if (timeChartInstance) {
+        timeChartInstance.data.labels = items.map(i => i.label);
+        timeChartInstance.data.datasets[0].data = mins;
+        timeChartInstance.data.datasets[0].backgroundColor = items.map(i => i.color);
+        timeChartInstance.update();
+      } else {
+        timeChartInstance = new Chart(ctx, {
+          type: 'doughnut',
+          data: {
+            labels: items.map(i => i.label),
+            datasets: [{
+              data: mins,
+              backgroundColor: items.map(i => i.color),
+              borderWidth: 2,
+              borderColor: '#FFFFFF'
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            cutout: '66%',
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (c) => ` ${c.label}: ${c.parsed} 分钟/天`
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    // ==================== RENDER SECTIONS ====================
+    let currentLangFilter = 'all';
+    function renderLanguages() {
+      const grid = document.getElementById('language-grid');
+      const filtered = LANGUAGES.filter(l => currentLangFilter === 'all' || l.tier === currentLangFilter);
+      grid.innerHTML = filtered.map(l => `
+        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm card-hover flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${l.badgeClass}">${l.badge}</span>
+              <span class="text-xs font-mono font-bold text-slate-400">${l.rank}</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900">${l.name}</h3>
+            <p class="text-xs text-indigo-600 font-medium mt-1">${l.targetMode}</p>
+
+            <dl class="mt-4 space-y-2.5 text-xs text-slate-600">
+              <div>
+                <dt class="font-semibold text-slate-800 inline">学习目的：</dt>
+                <dd class="inline">${l.purpose}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-slate-800 inline">推荐路径：</dt>
+                <dd class="inline">${l.path}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-slate-800 inline">积累方式：</dt>
+                <dd class="inline">${l.accumulation}</dd>
+              </div>
+              <div>
+                <dt class="font-semibold text-slate-800 inline">目标原版内容：</dt>
+                <dd class="inline">${l.originals}</dd>
+              </div>
+            </dl>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 bg-slate-50/70 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 px-5 py-3 sm:px-6 rounded-b-2xl text-xs text-slate-700">
+            <strong class="text-slate-900">学习优势：</strong>${l.advantage}
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function renderScience() {
+      const grid = document.getElementById('science-grid');
+      grid.innerHTML = SCIENCES.map(s => {
+        const doneCount = s.stages.filter(st => state.scienceChecked[st.key]).length;
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div class="w-9 h-9 rounded-xl border flex items-center justify-center ${s.color}">
+                  <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+                </div>
+                <span class="text-xs font-semibold text-slate-400">${doneCount} / ${s.stages.length} 阶段</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900">${s.name}</h3>
+              <p class="text-xs text-slate-500 mt-1 mb-4">${s.role}</p>
+              <div class="space-y-2">
+                ${s.stages.map(st => {
+                  const checked = !!state.scienceChecked[st.key];
+                  return `
+                    <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition text-xs">
+                      <input type="checkbox" data-sci="${st.key}" ${checked ? 'checked' : ''} class="sci-cb mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
+                      <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${st.label}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      if (window.lucide) lucide.createIcons();
+    }
+
+    let currentCsCat = 'all';
+    function renderCsCourses() {
+      const tbody = document.getElementById('cs-course-tbody');
+      const filtered = CS_COURSES.filter(c => currentCsCat === 'all' || c.cat === currentCsCat);
+
+      const statusConfig = {
+        todo: { label: '待学习', cls: 'bg-slate-100 text-slate-600 hover:bg-slate-200' },
+        doing: { label: '学习中', cls: 'bg-amber-100 text-amber-800 hover:bg-amber-200' },
+        done: { label: '已通过', cls: 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' }
+      };
+
+      tbody.innerHTML = filtered.map(c => {
+        const st = state.csStatus[c.code] || 'todo';
+        const cfg = statusConfig[st];
+        return `
+          <tr class="hover:bg-slate-50/70 transition">
+            <td class="py-3 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${c.code}</td>
+            <td class="py-3 px-4 font-semibold text-slate-900">${c.name}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600 whitespace-nowrap">${c.catLabel}</span></td>
+            <td class="py-3 px-4 text-center font-medium text-slate-700">${c.credits > 0 ? c.credits : '—'}</td>
+            <td class="py-3 px-4 text-xs text-slate-500">${c.note}</td>
+            <td class="py-3 px-4 text-right">
+              <button type="button" data-code="${c.code}" class="cs-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${cfg.cls}">
+                ${cfg.label}
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Compute total credits from 14 core courses (exclude extra加考)
+      const earned = CS_COURSES
+        .filter(c => c.cat !== 'extra' && (state.csStatus[c.code] === 'done'))
+        .reduce((sum, c) => sum + c.credits, 0);
+      const pct = Math.min(100, Math.round((earned / 74) * 100));
+      document.getElementById('cs-progress-text').textContent = `${earned} / 74 学分 (${pct}%)`;
+      document.getElementById('cs-progress-bar').style.width = `${pct}%`;
+      document.getElementById('kpi-credits').textContent = earned;
+    }
+
+    let currentDevGroup = 'all';
+    function renderDevTechs() {
+      const grid = document.getElementById('dev-grid');
+      const filtered = DEV_TECHS.filter(d => currentDevGroup === 'all' || d.group === currentDevGroup);
+      grid.innerHTML = filtered.map(d => {
+        const checked = !!state.devChecked[d.id];
+        return `
+          <div class="bg-white rounded-2xl border ${checked ? 'border-sky-300 bg-sky-50/20' : 'border-slate-200'} p-5 shadow-sm card-hover flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-2.5">
+                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-50 text-sky-700">${d.groupLabel}</span>
+                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
+                  <input type="checkbox" data-dev-id="${d.id}" ${checked ? 'checked' : ''} class="dev-cb rounded border-slate-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+                  <span>${checked ? '已掌握' : '计划中'}</span>
+                </label>
+              </div>
+              <h3 class="text-base font-bold text-slate-900">${d.name}</h3>
+              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${d.desc}</p>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const masteredCount = DEV_TECHS.filter(d => state.devChecked[d.id]).length;
+      document.getElementById('kpi-tech').textContent = masteredCount;
+    }
+
+    // ==================== EVENT BINDINGS ====================
+    function setupEvents() {
+      // Time slider & mode
+      document.getElementById('time-slider').addEventListener('input', (e) => {
+        state.dailyMinutes = Number(e.target.value);
+        saveState();
+        renderTimeAllocator();
+      });
+
+      document.querySelectorAll('.mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.mode = btn.dataset.mode;
+          saveState();
+          renderTimeAllocator();
+        });
+      });
+
+      // Language filter
+      document.querySelectorAll('.lang-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentLangFilter = btn.dataset.filter;
+          document.querySelectorAll('.lang-filter-btn').forEach(b => {
+            b.classList.toggle('tab-active', b === btn);
+            b.classList.toggle('bg-white', b !== btn);
+            b.classList.toggle('text-slate-600', b !== btn);
+          });
+          renderLanguages();
+        });
+      });
+
+      // Science checkboxes (event delegation)
+      document.getElementById('science-grid').addEventListener('change', (e) => {
+        if (e.target.classList.contains('sci-cb')) {
+          state.scienceChecked[e.target.dataset.sci] = e.target.checked;
+          saveState();
+          renderScience();
+        }
+      });
+
+      // CS filters & status toggle
+      document.querySelectorAll('.cs-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentCsCat = btn.dataset.cat;
+          document.querySelectorAll('.cs-filter-btn').forEach(b => {
+            b.classList.toggle('tab-active', b === btn);
+            b.classList.toggle('bg-white', b !== btn);
+            b.classList.toggle('text-slate-600', b !== btn);
+          });
+          renderCsCourses();
+        });
+      });
+
+      document.getElementById('cs-course-tbody').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cs-status-btn');
+        if (!btn) return;
+        const code = btn.dataset.code;
+        const order = ['todo', 'doing', 'done'];
+        const cur = state.csStatus[code] || 'todo';
+        state.csStatus[code] = order[(order.indexOf(cur) + 1) % order.length];
+        saveState();
+        renderCsCourses();
+      });
+
+      // Dev filters & checkboxes
+      document.querySelectorAll('.dev-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          currentDevGroup = btn.dataset.dev;
+          document.querySelectorAll('.dev-filter-btn').forEach(b => {
+            b.classList.toggle('tab-active', b === btn);
+            b.classList.toggle('bg-white', b !== btn);
+            b.classList.toggle('text-slate-600', b !== btn);
+          });
+          renderDevTechs();
+        });
+      });
+
+      document.getElementById('dev-grid').addEventListener('change', (e) => {
+        if (e.target.classList.contains('dev-cb')) {
+          state.devChecked[e.target.dataset.devId] = e.target.checked;
+          saveState();
+          renderDevTechs();
+        }
+      });
+
+      // Reset modal
+      const modalReset = document.getElementById('modal-reset');
+      document.getElementById('btn-reset-progress').addEventListener('click', () => {
+        modalReset.classList.remove('hidden');
+        modalReset.classList.add('flex');
+      });
+      document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+      });
+      document.getElementById('btn-do-reset').addEventListener('click', () => {
+        state = JSON.parse(JSON.stringify(defaultState));
+        saveState();
+        renderTimeAllocator();
+        renderScience();
+        renderCsCourses();
+        renderDevTechs();
+        modalReset.classList.add('hidden');
+        modalReset.classList.remove('flex');
+      });
+    }
+
+    // ==================== INIT ====================
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderTimeAllocator();
+      renderLanguages();
+      renderScience();
+      renderCsCourses();
+      renderDevTechs();
+      setupEvents();
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
