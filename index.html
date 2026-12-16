@@ -1,161 +1,1289 @@
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>个人长期学习路线 · Long-Term Learning Roadmap</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-muted: #F1F5F9;
+      --surface-soft: #F8FAFC;
+      --text: #0F172A;
+      --text-secondary: #475569;
+      --text-muted: #64748B;
+      --text-faint: #94A3B8;
+      --border: #E2E8F0;
+      --border-light: #F1F5F9;
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
+      --indigo-border: #C7D2FE;
+      --sky: #0284C7;
+      --sky-bg: #F0F9FF;
+      --sky-border: #BAE6FD;
+      --emerald: #059669;
+      --emerald-bg: #ECFDF5;
+      --emerald-border: #A7F3D0;
+      --amber: #D97706;
+      --amber-bg: #FFFBEB;
+      --amber-border: #FDE68A;
+      --rose: #E11D48;
+      --rose-bg: #FFF1F2;
+      --rose-border: #FECDD3;
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 10px 25px -5px rgba(15, 23, 42, 0.07), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
-      font-family: 'Inter', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
     }
-    .tab-active {
-      background-color: #0F172A;
-      color: #FFFFFF;
+
+    h1, h2, h3, p, dl, dd {
+      margin: 0;
     }
-    .card-hover {
-      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+
+    a {
+      color: inherit;
+      text-decoration: none;
     }
-    .card-hover:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
     }
-    /* Custom subtle scrollbar */
+
+    ::selection {
+      background-color: #E0E7FF;
+      color: #312E81;
+    }
+
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 3px; }
+
+    /* Layout Container */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    @media (min-width: 640px) {
+      .container { padding: 0 24px; }
+    }
+    @media (min-width: 1024px) {
+      .container { padding: 0 32px; }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    .header-inner {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background-color: var(--text);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: none;
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-left: 8px;
+      font-weight: 400;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: 4px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .desktop-nav a {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .desktop-nav a:hover {
+      background-color: var(--surface-muted);
+      color: var(--text);
+    }
+
+    .btn-reset {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: transparent;
+      border: 1px solid var(--border);
+      transition: background-color 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-reset:hover {
+      background-color: var(--surface-muted);
+    }
+
+    .btn-reset-text {
+      display: none;
+    }
+
+    .mobile-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      overflow-x: auto;
+      border-top: 1px solid var(--border-light);
+      background-color: rgba(248, 250, 252, 0.85);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+    }
+
+    .mobile-nav a {
+      flex-shrink: 0;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    @media (min-width: 640px) {
+      .brand-title { font-size: 16px; }
+      .btn-reset-text { display: inline; }
+    }
+
+    @media (min-width: 768px) {
+      .brand-sub { display: inline-block; }
+    }
+
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+      .mobile-nav { display: none; }
+    }
+
+    /* Main Content */
+    .main-content {
+      padding-top: 32px;
+      padding-bottom: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 64px;
+    }
+
+    @media (min-width: 640px) {
+      .main-content {
+        padding-top: 48px;
+      }
+    }
+
+    section {
+      scroll-margin-top: 96px;
+    }
+
+    /* Cards & Hover */
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-hover {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .card-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    /* Overview Section */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 1024px) {
+      .overview-grid {
+        grid-template-columns: 7fr 5fr;
+      }
+    }
+
+    .intro-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .intro-card { padding: 32px; }
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 9999px;
+      background-color: var(--indigo-bg);
+      color: #4338CA;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: var(--indigo);
+    }
+
+    .hero-title {
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .hero-title { font-size: 36px; }
+    }
+
+    .hero-desc {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .hero-desc { font-size: 16px; }
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .kpi-box {
+      padding: 12px;
+      border-radius: 12px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-light);
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 20px;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--text-faint);
+    }
+
+    /* Allocator Card */
+    .allocator-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .allocator-card { padding: 28px; }
+    }
+
+    .allocator-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .allocator-title {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .total-badge {
+      padding: 3px 10px;
+      border-radius: 9999px;
+      font-size: 12px;
+      font-weight: 600;
+      background-color: var(--text);
+      color: #FFFFFF;
+    }
+
+    .slider-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .time-slider {
+      width: 100%;
+      accent-color: var(--indigo);
+      cursor: pointer;
+      margin-bottom: 16px;
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      background-color: var(--surface-muted);
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .mode-btn {
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .mode-btn:hover {
+      color: var(--text);
+    }
+
+    .tab-active {
+      background-color: var(--text) !important;
+      color: #FFFFFF !important;
+      border-color: var(--text) !important;
+    }
+
+    .chart-area {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+    }
+
+    @media (min-width: 640px) {
+      .chart-area {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .chart-wrap {
+      position: relative;
+      height: 176px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: rgba(15, 23, 42, 0.92);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 5px 9px;
+      border-radius: 6px;
+      white-space: nowrap;
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.12s ease;
+      z-index: 10;
+    }
+
+    .breakdown-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .breakdown-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .breakdown-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .breakdown-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .breakdown-label {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .breakdown-val {
+      font-weight: 700;
+      color: var(--text);
+      flex-shrink: 0;
+    }
+
+    .guard-note {
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 11px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    /* Section Headers */
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header.has-actions {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 4px;
+      color: var(--text);
+    }
+
+    @media (min-width: 640px) {
+      .section-title { font-size: 28px; }
+    }
+
+    .section-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      max-width: 768px;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .filter-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .section-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Language Cards */
+    .lang-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .lang-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .lang-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 640px) {
+      .lang-card { padding: 24px; }
+    }
+
+    .lang-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .badge {
+      padding: 2px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+
+    .badge-indigo { background: var(--indigo-bg); color: #4338CA; border-color: var(--indigo-border); }
+    .badge-sky { background: var(--sky-bg); color: #0369A1; border-color: var(--sky-border); }
+    .badge-emerald { background: var(--emerald-bg); color: #047857; border-color: var(--emerald-border); }
+    .badge-amber { background: var(--amber-bg); color: #B45309; border-color: var(--amber-border); }
+    .badge-slate { background: var(--surface-muted); color: var(--text-secondary); border-color: var(--border); }
+    .badge-rose { background: var(--rose-bg); color: #BE123C; border-color: var(--rose-border); }
+
+    .lang-rank {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-faint);
+    }
+
+    .lang-name {
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .lang-mode {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--indigo);
+      margin-top: 4px;
+    }
+
+    .lang-dl {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .lang-dl dt {
+      font-weight: 600;
+      color: var(--text);
+      display: inline;
+    }
+
+    .lang-dl dd {
+      display: inline;
+    }
+
+    .lang-adv {
+      margin: 16px -20px -20px;
+      padding: 12px 20px;
+      border-top: 1px solid var(--border-light);
+      background-color: rgba(248, 250, 252, 0.75);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 640px) {
+      .lang-adv {
+        margin: 16px -24px -24px;
+        padding: 12px 24px;
+      }
+    }
+
+    /* Science Grid */
+    .science-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .science-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .science-grid { grid-template-columns: repeat(4, 1fr); }
+    }
+
+    .science-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .science-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .science-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .science-count {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-faint);
+    }
+
+    .science-role {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 16px;
+    }
+
+    .stage-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .stage-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .stage-label:hover {
+      background-color: var(--surface-soft);
+    }
+
+    .stage-label input[type="checkbox"] {
+      margin-top: 2px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .line-done {
+      text-decoration: line-through;
+      color: var(--text-faint);
+    }
+
+    /* CS Exam Section */
+    .code-tag {
+      padding: 2px 6px;
+      background-color: var(--surface-muted);
+      border-radius: 4px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--text);
+    }
+
+    .progress-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 16px;
+      min-width: 220px;
+      flex-shrink: 0;
+    }
+
+    .progress-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background-color: var(--surface-muted);
+      border-radius: 9999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background-color: #F59E0B;
+      transition: width 0.3s ease;
+    }
+
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    thead tr {
+      background-color: var(--surface-soft);
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    th, td {
+      padding: 12px 16px;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 0.12s ease;
+    }
+
+    tbody tr:last-child {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background-color: rgba(248, 250, 252, 0.8);
+    }
+
+    .course-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .course-cat {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      background-color: var(--surface-muted);
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .cs-status-btn {
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .status-todo { background-color: var(--surface-muted); color: var(--text-secondary); }
+    .status-todo:hover { background-color: #E2E8F0; }
+    .status-doing { background-color: #FEF3C7; color: #92400E; }
+    .status-doing:hover { background-color: #FDE68A; }
+    .status-done { background-color: #D1FAE5; color: #065F46; }
+    .status-done:hover { background-color: #A7F3D0; }
+
+    .table-footer {
+      padding: 12px 16px;
+      background-color: var(--surface-soft);
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Dev Grid */
+    .dev-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 640px) {
+      .dev-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (min-width: 1024px) {
+      .dev-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    .dev-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .dev-card.mastered {
+      border-color: #7DD3FC;
+      background-color: rgba(240, 249, 255, 0.4);
+    }
+
+    .dev-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .dev-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      background-color: var(--sky-bg);
+      color: #0369A1;
+    }
+
+    .dev-check {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      cursor: pointer;
+    }
+
+    .dev-check input {
+      accent-color: var(--sky);
+      cursor: pointer;
+    }
+
+    .dev-name {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .dev-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    /* Certs Grid */
+    .certs-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 768px) {
+      .certs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .cert-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .cert-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .cert-title {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .cert-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      line-height: 1.65;
+    }
+
+    .cert-list {
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .cert-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .cert-footer {
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background-color: var(--surface);
+      margin-top: 48px;
+      padding: 32px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (min-width: 640px) {
+      .footer-inner { flex-direction: row; }
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(15, 23, 42, 0.5);
+      backdrop-filter: blur(2px);
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 384px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 25px -5px rgba(15, 23, 42, 0.15);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .modal-text {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 8px;
+      line-height: 1.6;
+    }
+
+    .modal-actions {
+      margin-top: 20px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-cancel {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-cancel:hover {
+      background-color: var(--surface-muted);
+    }
+
+    .btn-danger {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      border: none;
+      background-color: var(--rose);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background-color: #BE123C;
+    }
+
+    /* Utility color helpers */
+    .text-indigo { color: var(--indigo); }
+    .text-emerald { color: var(--emerald); }
+    .text-sky { color: var(--sky); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .font-bold { font-weight: 700; }
+    .font-semibold { font-weight: 600; }
+    .svg-icon { display: block; flex-shrink: 0; }
   </style>
 </head>
-<body class="antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body>
 
   <!-- Top Sticky Navigation -->
-  <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-slate-200/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-lg bg-slate-900 text-white flex items-center justify-center shrink-0">
-          <i data-lucide="compass" class="w-4 h-4"></i>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
         </div>
-        <div class="truncate">
-          <span class="font-bold text-slate-900 tracking-tight text-sm sm:text-base">个人长期学习路线</span>
-          <span class="hidden md:inline-block text-xs text-slate-400 ml-2 font-normal">Knowledge System & Roadmap</span>
+        <div style="min-width: 0;">
+          <span class="brand-title">个人长期学习路线</span>
+          <span class="brand-sub">Knowledge System & Roadmap</span>
         </div>
       </div>
 
-      <nav class="hidden lg:flex items-center gap-1 text-sm font-medium text-slate-600">
-        <a href="#overview" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">概览与时间</a>
-        <a href="#sec-languages" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">01 语言</a>
-        <a href="#sec-science" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">02 理科</a>
-        <a href="#sec-cs-exam" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">03 自考计科</a>
-        <a href="#sec-dev" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">04 开发技术</a>
-        <a href="#sec-certs" class="px-3 py-1.5 rounded-md hover:bg-slate-100 hover:text-slate-900 transition">05 职业资格</a>
+      <nav class="desktop-nav" aria-label="主导航">
+        <a href="#overview">概览与时间</a>
+        <a href="#sec-languages">01 语言</a>
+        <a href="#sec-science">02 理科</a>
+        <a href="#sec-cs-exam">03 自考计科</a>
+        <a href="#sec-dev">04 开发技术</a>
+        <a href="#sec-certs">05 职业资格</a>
       </nav>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button id="btn-reset-progress" type="button" title="重置本地学习进度" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 border border-slate-200 transition">
-          <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
-          <span class="hidden sm:inline">重置</span>
-        </button>
-      </div>
+      <button id="btn-reset-progress" type="button" title="重置本地学习进度" class="btn-reset">
+        <svg class="svg-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        <span class="btn-reset-text">重置</span>
+      </button>
     </div>
-    <!-- Mobile quick nav -->
-    <div class="lg:hidden border-t border-slate-100 bg-slate-50/80 px-4 py-2 flex items-center gap-2 overflow-x-auto text-xs font-medium text-slate-600">
-      <a href="#overview" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">概览</a>
-      <a href="#sec-languages" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">01 语言</a>
-      <a href="#sec-science" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">02 理科</a>
-      <a href="#sec-cs-exam" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">03 自考计科</a>
-      <a href="#sec-dev" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">04 开发技术</a>
-      <a href="#sec-certs" class="shrink-0 px-2.5 py-1 rounded bg-white border border-slate-200">05 职业资格</a>
+
+    <div class="mobile-nav">
+      <a href="#overview">概览</a>
+      <a href="#sec-languages">01 语言</a>
+      <a href="#sec-science">02 理科</a>
+      <a href="#sec-cs-exam">03 自考计科</a>
+      <a href="#sec-dev">04 开发技术</a>
+      <a href="#sec-certs">05 职业资格</a>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-16">
+  <main class="container main-content">
 
     <!-- Hero & Daily Time Allocator -->
-    <section id="overview" class="scroll-mt-24">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+    <section id="overview">
+      <div class="overview-grid">
         <!-- Left Intro Card -->
-        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between shadow-sm">
+        <div class="card intro-card">
           <div>
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 text-xs font-semibold mb-4">
-              <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
+            <div class="pill-badge">
+              <span class="pill-dot"></span>
               <span>个人知识体系与长期演进规划</span>
             </div>
-            <h1 class="text-2xl sm:text-4xl font-bold text-slate-900 tracking-tight leading-tight">
-              主线持续深入，兴趣逐步展开
-            </h1>
-            <p class="mt-4 text-slate-600 text-sm sm:text-base leading-relaxed">
-              明确方向与先后次序，避免同时铺开过多方向导致精力分散。以每天 <strong class="text-slate-900 font-semibold">1 至 2 小时</strong> 的可持续投入，让有限的时间沉淀为扎实的底层能力与长期复利。
+            <h1 class="hero-title">主线持续深入，兴趣逐步展开</h1>
+            <p class="hero-desc">
+              明确方向与先后次序，避免同时铺开过多方向导致精力分散。以每天 <strong class="font-semibold" style="color:var(--text);">1 至 2 小时</strong> 的可持续投入，让有限的时间沉淀为扎实的底层能力与长期复利。
             </p>
           </div>
 
-          <!-- Summary KPI Grid -->
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-8 pt-6 border-t border-slate-100">
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-xs text-slate-500">长期方向</div>
-              <div class="text-xl font-bold text-slate-900 mt-0.5">5 大板块</div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">长期方向</div>
+              <div class="kpi-value">5 大板块</div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-xs text-slate-500">语言梯队</div>
-              <div class="text-xl font-bold text-indigo-600 mt-0.5">7 门语言</div>
+            <div class="kpi-box">
+              <div class="kpi-label">语言梯队</div>
+              <div class="kpi-value text-indigo">7 门语言</div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-xs text-slate-500">自考学分进度</div>
-              <div class="text-xl font-bold text-emerald-600 mt-0.5"><span id="kpi-credits">0</span><span class="text-xs font-normal text-slate-400"> / 74</span></div>
+            <div class="kpi-box">
+              <div class="kpi-label">自考学分进度</div>
+              <div class="kpi-value text-emerald"><span id="kpi-credits">0</span><span class="kpi-sub"> / 74</span></div>
             </div>
-            <div class="p-3 rounded-xl bg-slate-50 border border-slate-100">
-              <div class="text-xs text-slate-500">技术栈掌握</div>
-              <div class="text-xl font-bold text-sky-600 mt-0.5"><span id="kpi-tech">0</span><span class="text-xs font-normal text-slate-400"> / 12</span></div>
+            <div class="kpi-box">
+              <div class="kpi-label">技术栈掌握</div>
+              <div class="kpi-value text-sky"><span id="kpi-tech">0</span><span class="kpi-sub"> / 12</span></div>
             </div>
           </div>
         </div>
 
         <!-- Right Interactive Daily Time Allocator -->
-        <div class="lg:col-span-5 bg-white rounded-2xl border border-slate-200 p-6 sm:p-7 shadow-sm flex flex-col justify-between">
+        <div class="card allocator-card">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <h2 class="text-base font-bold text-slate-900 flex items-center gap-2">
-                <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+            <div class="allocator-header">
+              <h2 class="allocator-title">
+                <svg class="svg-icon text-indigo" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 每日学习时间分配器
               </h2>
-              <span id="daily-total-badge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-900 text-white">90 分钟/天</span>
+              <span id="daily-total-badge" class="total-badge">90 分钟/天</span>
             </div>
 
-            <!-- Slider -->
-            <div class="mb-4">
-              <div class="flex justify-between text-xs text-slate-500 mb-1.5">
+            <div>
+              <div class="slider-labels">
                 <span>最低保持 (60m)</span>
                 <span>标准投入 (90m)</span>
                 <span>充裕投入 (120m)</span>
               </div>
-              <input id="time-slider" type="range" min="60" max="120" step="15" value="90" class="w-full accent-indigo-600 cursor-pointer" />
+              <input id="time-slider" type="range" min="60" max="120" step="15" value="90" class="time-slider" aria-label="每日学习分钟数" />
             </div>
 
-            <!-- Mode Selector -->
-            <div class="grid grid-cols-3 gap-1.5 p-1 bg-slate-100 rounded-xl mb-5">
-              <button type="button" data-mode="focus" class="mode-btn tab-active py-1.5 px-2 rounded-lg text-xs font-medium transition">主线深耕期</button>
-              <button type="button" data-mode="balanced" class="mode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">均衡推进期</button>
-              <button type="button" data-mode="exam" class="mode-btn py-1.5 px-2 rounded-lg text-xs font-medium text-slate-600 hover:text-slate-900 transition">自考/软考期</button>
+            <div class="mode-group">
+              <button type="button" data-mode="focus" class="mode-btn tab-active">主线深耕期</button>
+              <button type="button" data-mode="balanced" class="mode-btn">均衡推进期</button>
+              <button type="button" data-mode="exam" class="mode-btn">自考/软考期</button>
             </div>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
-            <div class="relative h-44">
-              <canvas id="timeChart"></canvas>
+          <div class="chart-area">
+            <div class="chart-wrap">
+              <svg id="timeChartSvg" width="168" height="168" viewBox="0 0 168 168" role="img" aria-label="每日学习时间分配环形图"></svg>
+              <div id="chart-tooltip" class="chart-tooltip"></div>
             </div>
-            <div id="time-breakdown" class="space-y-2 text-xs">
-              <!-- Populated by JS -->
-            </div>
+            <div id="time-breakdown" class="breakdown-list"></div>
           </div>
 
-          <p class="mt-4 pt-3 border-t border-slate-100 text-[11px] text-slate-500 flex items-start gap-1.5">
-            <i data-lucide="shield-check" class="w-3.5 h-3.5 text-emerald-600 shrink-0 mt-0.5"></i>
+          <p class="guard-note">
+            <svg class="svg-icon text-emerald" width="14" height="14" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
             <span>保护机制：无论处于何种模式或时间再紧张，优先保障 <strong>P1 英语</strong> 每天至少 25 分钟的连续输入。</span>
           </p>
         </div>
@@ -163,194 +1291,187 @@
     </section>
 
     <!-- Section 01: Language Learning -->
-    <section id="sec-languages" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <section id="sec-languages" class="section-stack">
+      <div class="section-header has-actions">
         <div>
-          <span class="text-xs font-bold tracking-wider uppercase text-indigo-600">Section 01 · 语言学习</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">阅读与内容理解导向的多语梯队</h2>
-          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+          <span class="section-eyebrow text-indigo">Section 01 · 语言学习</span>
+          <h2 class="section-title">阅读与内容理解导向的多语梯队</h2>
+          <p class="section-desc">
             <strong>核心策略：</strong>除英语外，其余语言均以“看懂原文、理解内容”为首要目标，不强求听力与口语输出。利用已掌握语言的词汇与语法迁移效应，按优先级阶梯推进。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5" id="lang-filters">
-          <button type="button" data-filter="all" class="lang-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部 (7)</button>
-          <button type="button" data-filter="core" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">主线与长期 (P1-P2)</button>
-          <button type="button" data-filter="expand" class="lang-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">兴趣拓展 (P3-P7)</button>
+        <div class="filter-bar" id="lang-filters">
+          <button type="button" data-filter="all" class="lang-filter-btn filter-btn tab-active">全部 (7)</button>
+          <button type="button" data-filter="core" class="lang-filter-btn filter-btn">主线与长期 (P1-P2)</button>
+          <button type="button" data-filter="expand" class="lang-filter-btn filter-btn">兴趣拓展 (P3-P7)</button>
         </div>
       </div>
 
-      <!-- Language Cards Grid -->
-      <div id="language-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="language-grid" class="lang-grid"></div>
     </section>
 
     <!-- Section 02: Science Foundations -->
-    <section id="sec-science" class="scroll-mt-24 space-y-6">
-      <div class="border-b border-slate-200 pb-4">
-        <span class="text-xs font-bold tracking-wider uppercase text-emerald-600">Section 02 · 理科基础</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">K-12 大学前理科教材全覆盖</h2>
-        <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
-          <strong>学习理念：</strong>系统重温并完成<strong>数学、物理、化学、生物</strong>四大学科从小学到高中的全部教材体系，补齐数理逻辑与自然科学底层拼图，为高等数学、算法与系统工程奠定直觉基础。
-        </p>
+    <section id="sec-science" class="section-stack">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow text-emerald">Section 02 · 理科基础</span>
+          <h2 class="section-title">K-12 大学前理科教材全覆盖</h2>
+          <p class="section-desc">
+            <strong>学习理念：</strong>系统重温并完成<strong>数学、物理、化学、生物</strong>四大学科从小学到高中的全部教材体系，补齐数理逻辑与自然科学底层拼图，为高等数学、算法与系统工程奠定直觉基础。
+          </p>
+        </div>
       </div>
 
-      <div id="science-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        <!-- Populated by JS -->
-      </div>
+      <div id="science-grid" class="science-grid"></div>
     </section>
 
     <!-- Section 03: Self-Taught CS (080901) -->
-    <section id="sec-cs-exam" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <section id="sec-cs-exam" class="section-stack">
+      <div class="section-header has-actions">
         <div>
-          <span class="text-xs font-bold tracking-wider uppercase text-amber-600">Section 03 · 学历与学科体系</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">自考《计算机科学与技术》（080901）课程全景</h2>
-          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
-            完整梳理专业代码 <code class="px-1.5 py-0.5 bg-slate-100 rounded text-xs font-mono text-slate-800">080901</code> 本科段核心课程（共 14 门必考课、74 学分，含毕业设计及非理工科专科加考科目）。点击状态按钮可记录个人考证进度。
+          <span class="section-eyebrow text-amber">Section 03 · 学历与学科体系</span>
+          <h2 class="section-title">自考《计算机科学与技术》（080901）课程全景</h2>
+          <p class="section-desc">
+            完整梳理专业代码 <code class="code-tag">080901</code> 本科段核心课程（共 14 门必考课、74 学分，含毕业设计及非理工科专科加考科目）。点击状态按钮可记录个人考证进度。
           </p>
         </div>
-        <div class="bg-white border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 min-w-[220px]">
-          <div class="flex items-center justify-between text-xs font-medium text-slate-600 mb-1.5">
+        <div class="progress-box">
+          <div class="progress-meta">
             <span>已修学分进度</span>
-            <span id="cs-progress-text" class="font-bold text-slate-900">0 / 74 学分 (0%)</span>
+            <span id="cs-progress-text" class="font-bold" style="color:var(--text);">0 / 74 学分 (0%)</span>
           </div>
-          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
-            <div id="cs-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+          <div class="progress-track">
+            <div id="cs-progress-bar" class="progress-fill" style="width: 0%"></div>
           </div>
         </div>
       </div>
 
-      <!-- Category Filter Tabs for CS Courses -->
-      <div class="flex flex-wrap items-center gap-2" id="cs-filters">
-        <button type="button" data-cat="all" class="cs-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部课程</button>
-        <button type="button" data-cat="core" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">专业核心理论</button>
-        <button type="button" data-cat="lang" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">程序设计</button>
-        <button type="button" data-cat="math" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">数学与公共基础</button>
-        <button type="button" data-cat="extra" class="cs-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">毕业设计与加考</button>
+      <div class="filter-bar" id="cs-filters">
+        <button type="button" data-cat="all" class="cs-filter-btn filter-btn tab-active">全部课程</button>
+        <button type="button" data-cat="core" class="cs-filter-btn filter-btn">专业核心理论</button>
+        <button type="button" data-cat="lang" class="cs-filter-btn filter-btn">程序设计</button>
+        <button type="button" data-cat="math" class="cs-filter-btn filter-btn">数学与公共基础</button>
+        <button type="button" data-cat="extra" class="cs-filter-btn filter-btn">毕业设计与加考</button>
       </div>
 
-      <!-- Responsive Course Table -->
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-sm">
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table>
             <thead>
-              <tr class="bg-slate-50/90 border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase tracking-wider">
-                <th class="py-3.5 px-4">课程代码</th>
-                <th class="py-3.5 px-4">课程名称</th>
-                <th class="py-3.5 px-4">类别</th>
-                <th class="py-3.5 px-4 text-center">学分</th>
-                <th class="py-3.5 px-4">实践/备注</th>
-                <th class="py-3.5 px-4 text-right">学习状态</th>
+              <tr>
+                <th>课程代码</th>
+                <th>课程名称</th>
+                <th>类别</th>
+                <th class="text-center">学分</th>
+                <th>实践/备注</th>
+                <th class="text-right">学习状态</th>
               </tr>
             </thead>
-            <tbody id="cs-course-tbody" class="divide-y divide-slate-100">
-              <!-- Populated by JS -->
-            </tbody>
+            <tbody id="cs-course-tbody"></tbody>
           </table>
         </div>
-        <div class="px-4 py-3 bg-slate-50 border-t border-slate-200 text-xs text-slate-500 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <span>注：以上课程代码与学分参考典型省市（如上海/广东）080901 考试计划；2026年起部分省市新计划对个别公共课或选考课有微调，报考请以当地教育考试院最新公告为准。</span>
+        <div class="table-footer">
+          注：以上课程代码与学分参考典型省市（如上海/广东）080901 考试计划；2026年起部分省市新计划对个别公共课或选考课有微调，报考请以当地教育考试院最新公告为准。
         </div>
       </div>
     </section>
 
     <!-- Section 04: Development Technologies -->
-    <section id="sec-dev" class="scroll-mt-24 space-y-6">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-slate-200 pb-4">
+    <section id="sec-dev" class="section-stack">
+      <div class="section-header has-actions">
         <div>
-          <span class="text-xs font-bold tracking-wider uppercase text-sky-600">Section 04 · 工程与开发技术</span>
-          <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">全栈工程能力与技术栈矩阵</h2>
-          <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
+          <span class="section-eyebrow text-sky">Section 04 · 工程与开发技术</span>
+          <h2 class="section-title">全栈工程能力与技术栈矩阵</h2>
+          <p class="section-desc">
             围绕操作系统、前端工程、多语言后端生态与企业级数据库四大维度组织，避免盲目追新，按项目与架构需求逐个击破。
           </p>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5" id="dev-filters">
-          <button type="button" data-dev="all" class="dev-filter-btn tab-active px-3 py-1.5 rounded-lg text-xs font-medium transition">全部 (12)</button>
-          <button type="button" data-dev="system" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">系统与底层</button>
-          <button type="button" data-dev="frontend" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">Web 前端</button>
-          <button type="button" data-dev="backend" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">后端与生态</button>
-          <button type="button" data-dev="db" class="dev-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 transition">数据库</button>
+        <div class="filter-bar" id="dev-filters">
+          <button type="button" data-dev="all" class="dev-filter-btn filter-btn tab-active">全部 (12)</button>
+          <button type="button" data-dev="system" class="dev-filter-btn filter-btn">系统与底层</button>
+          <button type="button" data-dev="frontend" class="dev-filter-btn filter-btn">Web 前端</button>
+          <button type="button" data-dev="backend" class="dev-filter-btn filter-btn">后端与生态</button>
+          <button type="button" data-dev="db" class="dev-filter-btn filter-btn">数据库</button>
         </div>
       </div>
 
-      <div id="dev-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <!-- Populated by JS -->
-      </div>
+      <div id="dev-grid" class="dev-grid"></div>
     </section>
 
     <!-- Section 05: Professional Certifications -->
-    <section id="sec-certs" class="scroll-mt-24 space-y-6">
-      <div class="border-b border-slate-200 pb-4">
-        <span class="text-xs font-bold tracking-wider uppercase text-rose-600">Section 05 · 职业资格证书</span>
-        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">软考高级：以考促学，反哺工程实践</h2>
-        <p class="text-sm text-slate-600 mt-1.5 max-w-3xl">
-          优先选择能够实质性促进计算机基础知识沉淀与实际工作架构能力提升的高含金量资格考试。软考高级无需逐级报考，机考形式（综合知识与案例分析连考 240 分钟，论文 120 分钟），近年通常一年开考两次。
-        </p>
+    <section id="sec-certs" class="section-stack">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow text-rose">Section 05 · 职业资格证书</span>
+          <h2 class="section-title">软考高级：以考促学，反哺工程实践</h2>
+          <p class="section-desc">
+            优先选择能够实质性促进计算机基础知识沉淀与实际工作架构能力提升的高含金量资格考试。软考高级无需逐级报考，机考形式（综合知识与案例分析连考 240 分钟，论文 120 分钟），近年通常一年开考两次。
+          </p>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div class="certs-grid">
         <!-- Cert 1: 系统分析师 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+        <div class="card cert-card card-hover">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200/70">软考高级 · 偏需求与系统分析</span>
-              <span class="text-xs text-slate-400 font-medium">3 科联考</span>
+            <div class="cert-top">
+              <span class="badge badge-rose">软考高级 · 偏需求与系统分析</span>
+              <span style="font-size:12px;color:var(--text-faint);font-weight:500;">3 科联考</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900">系统分析师</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <h3 class="cert-title">系统分析师</h3>
+            <p class="cert-desc">
               侧重信息系统的全生命周期规划、业务需求工程、可行性分析、系统建模与综合解决方案设计，适合打通“业务问题 → 技术抽象”的桥梁。
             </p>
-            <div class="mt-5 space-y-2.5 text-xs text-slate-700">
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+            <div class="cert-list">
+              <div class="cert-item">
+                <svg class="svg-icon text-rose" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>综合知识（75道单选）：</strong>涵盖计算机基础、软件工程、需求分析、企业信息化、数学与经济管理及专业英语。</span>
               </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+              <div class="cert-item">
+                <svg class="svg-icon text-rose" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>案例分析（5选3）：</strong>考察系统规划、需求建模（UML/DFD）、数据库设计与嵌入式/Web 应用分析。</span>
               </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-rose-500 shrink-0 mt-0.5"></i>
+              <div class="cert-item">
+                <svg class="svg-icon text-rose" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>论文写作（4选1）：</strong>结合真实项目经验，论述系统分析方法、需求管理或系统演进策略。</span>
               </div>
             </div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500">能力反哺：需求抽象与复杂业务建模</span>
-            <span class="font-semibold text-rose-600">与自考“软件工程”高度协同</span>
+          <div class="cert-footer">
+            <span style="color:var(--text-muted);">能力反哺：需求抽象与复杂业务建模</span>
+            <span class="font-semibold text-rose">与自考“软件工程”高度协同</span>
           </div>
         </div>
 
         <!-- Cert 2: 系统架构设计师 -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm card-hover flex flex-col justify-between">
+        <div class="card cert-card card-hover">
           <div>
-            <div class="flex items-center justify-between gap-3 mb-4">
-              <span class="px-2.5 py-1 rounded-md text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-200/70">软考高级 · 偏技术架构与高可用</span>
-              <span class="text-xs text-slate-400 font-medium">3 科联考</span>
+            <div class="cert-top">
+              <span class="badge badge-indigo">软考高级 · 偏技术架构与高可用</span>
+              <span style="font-size:12px;color:var(--text-faint);font-weight:500;">3 科联考</span>
             </div>
-            <h3 class="text-xl font-bold text-slate-900">系统架构设计师</h3>
-            <p class="text-sm text-slate-600 mt-2 leading-relaxed">
+            <h3 class="cert-title">系统架构设计师</h3>
+            <p class="cert-desc">
               侧重分布式系统、高并发/高可用架构、数据库与缓存选型、软件架构风格（微服务/事件驱动）及非功能性质量属性权衡，技术深度要求极高。
             </p>
-            <div class="mt-5 space-y-2.5 text-xs text-slate-700">
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+            <div class="cert-list">
+              <div class="cert-item">
+                <svg class="svg-icon text-indigo" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>综合知识（75道单选）：</strong>深入计算机组成与体系结构、操作系统、网络、信息安全及架构设计理论。</span>
               </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+              <div class="cert-item">
+                <svg class="svg-icon text-indigo" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>案例分析（5选3）：</strong>聚焦软件架构评估、分布式事务/缓存、NoSQL 与关系型数据库设计及 Web 架构。</span>
               </div>
-              <div class="flex items-start gap-2">
-                <i data-lucide="check-circle-2" class="w-4 h-4 text-indigo-500 shrink-0 mt-0.5"></i>
+              <div class="cert-item">
+                <svg class="svg-icon text-indigo" width="16" height="16" style="margin-top:2px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
                 <span><strong>论文写作（4选1）：</strong>围绕架构风格、负载均衡、微服务治理或系统可靠性设计展开深度论述。</span>
               </div>
             </div>
           </div>
-          <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs">
-            <span class="text-slate-500">能力反哺：全栈架构决策与系统权衡</span>
-            <span class="font-semibold text-indigo-600">与开发技术栈及计科核心课无缝衔接</span>
+          <div class="cert-footer">
+            <span style="color:var(--text-muted);">能力反哺：全栈架构决策与系统权衡</span>
+            <span class="font-semibold text-indigo">与开发技术栈及计科核心课无缝衔接</span>
           </div>
         </div>
       </div>
@@ -358,23 +1479,21 @@
 
   </main>
 
-  <footer class="border-t border-slate-200 bg-white mt-16 py-8">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+  <footer class="site-footer">
+    <div class="container footer-inner">
       <div>个人长期学习路线规划 · 每天 1–2 小时可持续复利</div>
-      <div class="flex items-center gap-4">
-        <span>本地进度自动保存于浏览器</span>
-      </div>
+      <div>本地进度自动保存于浏览器</div>
     </div>
   </footer>
 
   <!-- Reset Confirmation Modal -->
-  <div id="modal-reset" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
-    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200">
-      <h3 class="font-bold text-slate-900 text-base">确认重置本地进度？</h3>
-      <p class="text-xs text-slate-600 mt-2 leading-relaxed">这将清空你勾选的理科阶段、自考课程状态以及开发技术栈掌握记录，恢复为初始状态。</p>
-      <div class="mt-5 flex justify-end gap-2">
-        <button id="btn-cancel-reset" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 transition">取消</button>
-        <button id="btn-do-reset" type="button" class="px-3.5 py-2 rounded-lg text-xs font-medium bg-rose-600 text-white hover:bg-rose-700 transition">确认重置</button>
+  <div id="modal-reset" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-reset-title">
+    <div class="modal-box">
+      <h3 id="modal-reset-title" class="modal-title">确认重置本地进度？</h3>
+      <p class="modal-text">这将清空你勾选的理科阶段、自考课程状态以及开发技术栈掌握记录，恢复为初始状态。</p>
+      <div class="modal-actions">
+        <button id="btn-cancel-reset" type="button" class="btn-cancel">取消</button>
+        <button id="btn-do-reset" type="button" class="btn-danger">确认重置</button>
       </div>
     </div>
   </div>
@@ -387,7 +1506,7 @@
         rank: 'P1',
         tier: 'core',
         badge: '第一优先级 · 核心主线',
-        badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+        badgeClass: 'badge-indigo',
         name: '英语 (English)',
         targetMode: '听、说、读、写全面应用（重点突破专业阅读与听力）',
         purpose: '获取全球一手计算机技术文档、学术论文、开源社区讨论与国际前沿资讯的必备工具，也是所有后续规划的底层杠杆。',
@@ -401,7 +1520,7 @@
         rank: 'P2',
         tier: 'core',
         badge: '第二优先级 · 长期投入',
-        badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+        badgeClass: 'badge-sky',
         name: '日语 (日本語)',
         targetMode: '仅要求阅读与内容理解（不强求口语输出）',
         purpose: '直接阅读日文技术书籍、优质图解科普、人文社科读物及 ACG 原版作品与资讯。',
@@ -415,7 +1534,7 @@
         rank: 'P3',
         tier: 'expand',
         badge: '第三优先级 · 兴趣拓展',
-        badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+        badgeClass: 'badge-emerald',
         name: '韩语 (한국어)',
         targetMode: '仅要求阅读与内容理解',
         purpose: '拓展东亚语境下的科技资讯、文化内容与原版文章阅读能力。',
@@ -429,7 +1548,7 @@
         rank: 'P4',
         tier: 'expand',
         badge: '第四优先级 · 后续探索',
-        badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+        badgeClass: 'badge-amber',
         name: '西班牙语 (Español)',
         targetMode: '仅要求阅读与内容理解',
         purpose: '打开拉美与西班牙语世界的一手资讯、文化文学与跨语种资料视野。',
@@ -443,7 +1562,7 @@
         rank: 'P5',
         tier: 'expand',
         badge: '第五优先级 · 远期兴趣',
-        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        badgeClass: 'badge-slate',
         name: '葡萄牙语 (Português)',
         targetMode: '仅要求阅读与内容理解',
         purpose: '作为罗曼语族的自然延伸，理解巴西与葡语区的技术社区与人文内容。',
@@ -457,7 +1576,7 @@
         rank: 'P6',
         tier: 'expand',
         badge: '第六优先级 · 远期兴趣',
-        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        badgeClass: 'badge-slate',
         name: '俄语 (Русский)',
         targetMode: '仅要求阅读与内容理解',
         purpose: '接触俄语世界的经典文学、基础数学/物理科普以及东欧计算机技术社区资料。',
@@ -471,7 +1590,7 @@
         rank: 'P7',
         tier: 'expand',
         badge: '第七优先级 · 远期兴趣',
-        badgeClass: 'bg-slate-100 text-slate-700 border-slate-200',
+        badgeClass: 'badge-slate',
         name: '越南语 (Tiếng Việt)',
         targetMode: '仅要求阅读与内容理解',
         purpose: '了解东南亚邻邦文化、历史文献与当代互联网资讯。',
@@ -482,12 +1601,18 @@
       }
     ];
 
+    const SCIENCE_ICONS = {
+      math: '<svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 7V4H6l6 8-6 8h12v-3"/></svg>',
+      physics: '<svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><path d="M20.2 20.2c2.04-2.03.02-7.36-4.5-11.9-4.54-4.52-9.87-6.54-11.9-4.5-2.04 2.03-.02 7.36 4.5 11.9 4.54 4.52 9.87 6.54 11.9 4.5Z"/><path d="M15.7 15.7c4.52-4.54 6.54-9.87 4.5-11.9-2.03-2.04-7.36-.02-11.9 4.5-4.52 4.54-6.54 9.87-4.5 11.9 2.03 2.04 7.36.02 11.9-4.5Z"/></svg>',
+      chemistry: '<svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg>',
+      biology: '<svg class="svg-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 15c6.667-6 13.333 0 20-6"/><path d="M9 22c1.798-1.998 2.518-3.995 2.807-5.993"/><path d="M15 2c-1.798 1.998-2.518 3.995-2.807 5.993"/><path d="m17 6-2.5-2.5"/><path d="m14 8-1-1"/><path d="m7 18 2.5 2.5"/><path d="m3.5 14.5.5.5"/><path d="m20 9 .5.5"/><path d="m6.5 12.5 1 1"/><path d="m16.5 10.5 1 1"/><path d="m10 16 1.5 1.5"/></svg>'
+    };
+
     const SCIENCES = [
       {
         id: 'math',
         name: '数学',
-        icon: 'sigma',
-        color: 'text-emerald-600 bg-emerald-50 border-emerald-200',
+        iconStyle: 'color:var(--emerald);background:var(--emerald-bg);border-color:var(--emerald-border);',
         role: '一切计算机理论、离散数学、高数与算法的基石',
         stages: [
           { key: 'math-p', label: '小学数学（算术、几何直观、应用题逻辑）' },
@@ -498,8 +1623,7 @@
       {
         id: 'physics',
         name: '物理',
-        icon: 'atom',
-        color: 'text-sky-600 bg-sky-50 border-sky-200',
+        iconStyle: 'color:var(--sky);background:var(--sky-bg);border-color:var(--sky-border);',
         role: '理解世界运行规律、电路逻辑与硬件底层的基础',
         stages: [
           { key: 'phy-p', label: '小学科学·物理启蒙（声光热力电生活现象）' },
@@ -510,8 +1634,7 @@
       {
         id: 'chemistry',
         name: '化学',
-        icon: 'flask-conical',
-        color: 'text-amber-600 bg-amber-50 border-amber-200',
+        iconStyle: 'color:var(--amber);background:var(--amber-bg);border-color:var(--amber-border);',
         role: '完善物质变化认知与实验科学思维训练',
         stages: [
           { key: 'chem-p', label: '小学科学·物质启蒙（物质状态与常见变化）' },
@@ -522,8 +1645,7 @@
       {
         id: 'biology',
         name: '生物',
-        icon: 'dna',
-        color: 'text-rose-600 bg-rose-50 border-rose-200',
+        iconStyle: 'color:var(--rose);background:var(--rose-bg);border-color:var(--rose-border);',
         role: '建立生命系统观、遗传信息与生态演化视角',
         stages: [
           { key: 'bio-p', label: '小学科学·生命启蒙（动植物与人体基本认知）' },
@@ -574,7 +1696,7 @@
       dailyMinutes: 90,
       mode: 'focus',
       scienceChecked: {},
-      csStatus: {}, // code -> 'todo' | 'doing' | 'done'
+      csStatus: {},
       devChecked: {}
     };
 
@@ -588,7 +1710,7 @@
           state = { ...defaultState, ...parsed };
         }
       } catch (e) {
-        // Fallback silently in sandboxed environments
+        // Ignore storage errors
       }
     }
 
@@ -600,8 +1722,7 @@
       }
     }
 
-    // ==================== TIME ALLOCATOR & CHART ====================
-    let timeChartInstance = null;
+    // ==================== NATIVE SVG DOUGHNUT CHART ====================
     const MODE_WEIGHTS = {
       focus: [
         { label: '01 英语主线 (P1)', ratio: 0.40, color: '#4F46E5' },
@@ -622,19 +1743,36 @@
       ]
     };
 
+    function polarToCartesian(cx, cy, r, angleDeg) {
+      const rad = (angleDeg - 90) * Math.PI / 180;
+      return {
+        x: cx + r * Math.cos(rad),
+        y: cy + r * Math.sin(rad)
+      };
+    }
+
+    function describeArcSlice(cx, cy, outerR, innerR, startAngle, endAngle) {
+      const p1 = polarToCartesian(cx, cy, outerR, endAngle);
+      const p2 = polarToCartesian(cx, cy, outerR, startAngle);
+      const p3 = polarToCartesian(cx, cy, innerR, startAngle);
+      const p4 = polarToCartesian(cx, cy, innerR, endAngle);
+      const largeArc = endAngle - startAngle <= 180 ? '0' : '1';
+      return [
+        `M ${p1.x.toFixed(2)} ${p1.y.toFixed(2)}`,
+        `A ${outerR} ${outerR} 0 ${largeArc} 0 ${p2.x.toFixed(2)} ${p2.y.toFixed(2)}`,
+        `L ${p3.x.toFixed(2)} ${p3.y.toFixed(2)}`,
+        `A ${innerR} ${innerR} 0 ${largeArc} 1 ${p4.x.toFixed(2)} ${p4.y.toFixed(2)}`,
+        'Z'
+      ].join(' ');
+    }
+
     function renderTimeAllocator() {
       const total = Number(state.dailyMinutes) || 90;
       document.getElementById('daily-total-badge').textContent = `${total} 分钟/天`;
       document.getElementById('time-slider').value = total;
 
       document.querySelectorAll('.mode-btn').forEach(btn => {
-        if (btn.dataset.mode === state.mode) {
-          btn.classList.add('tab-active');
-          btn.classList.remove('text-slate-600');
-        } else {
-          btn.classList.remove('tab-active');
-          btn.classList.add('text-slate-600');
-        }
+        btn.classList.toggle('tab-active', btn.dataset.mode === state.mode);
       });
 
       const items = MODE_WEIGHTS[state.mode] || MODE_WEIGHTS.focus;
@@ -642,54 +1780,65 @@
         if (idx === 0) return Math.max(25, Math.round(total * it.ratio));
         return Math.round(total * it.ratio);
       });
-      // Adjust rounding difference on last item
       const diff = total - mins.reduce((a, b) => a + b, 0);
       mins[mins.length - 1] = Math.max(5, mins[mins.length - 1] + diff);
 
       const breakdownEl = document.getElementById('time-breakdown');
       breakdownEl.innerHTML = items.map((it, i) => `
-        <div class="flex items-center justify-between gap-2 py-1 border-b border-slate-100 last:border-0">
-          <div class="flex items-center gap-2 min-w-0">
-            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${it.color}"></span>
-            <span class="text-slate-700 truncate">${it.label}</span>
+        <div class="breakdown-item">
+          <div class="breakdown-left">
+            <span class="dot" style="background:${it.color}"></span>
+            <span class="breakdown-label">${it.label}</span>
           </div>
-          <span class="font-bold text-slate-900 shrink-0">${mins[i]} 分钟</span>
+          <span class="breakdown-val">${mins[i]} 分钟</span>
         </div>
       `).join('');
 
-      const ctx = document.getElementById('timeChart').getContext('2d');
-      if (timeChartInstance) {
-        timeChartInstance.data.labels = items.map(i => i.label);
-        timeChartInstance.data.datasets[0].data = mins;
-        timeChartInstance.data.datasets[0].backgroundColor = items.map(i => i.color);
-        timeChartInstance.update();
-      } else {
-        timeChartInstance = new Chart(ctx, {
-          type: 'doughnut',
-          data: {
-            labels: items.map(i => i.label),
-            datasets: [{
-              data: mins,
-              backgroundColor: items.map(i => i.color),
-              borderWidth: 2,
-              borderColor: '#FFFFFF'
-            }]
-          },
-          options: {
-            responsive: true,
-            maintainAspectRatio: false,
-            cutout: '66%',
-            plugins: {
-              legend: { display: false },
-              tooltip: {
-                callbacks: {
-                  label: (c) => ` ${c.label}: ${c.parsed} 分钟/天`
-                }
-              }
-            }
-          }
+      // Draw native SVG doughnut chart
+      const svg = document.getElementById('timeChartSvg');
+      const tooltip = document.getElementById('chart-tooltip');
+      const cx = 84, cy = 84, outerR = 76, innerR = 50;
+      const gapDeg = 2.2;
+      let currentAngle = 0;
+
+      const paths = items.map((it, idx) => {
+        const val = mins[idx];
+        const sweep = (val / total) * 360;
+        const start = currentAngle + gapDeg / 2;
+        const end = currentAngle + sweep - gapDeg / 2;
+        currentAngle += sweep;
+        const d = describeArcSlice(cx, cy, outerR, innerR, start, Math.max(start + 0.5, end));
+        return `<path d="${d}" fill="${it.color}" data-label="${it.label}" data-mins="${val}" style="transition: opacity 0.15s ease, transform 0.15s ease; transform-origin: ${cx}px ${cy}px; cursor: pointer;" />`;
+      }).join('');
+
+      const centerText = `
+        <text x="${cx}" y="${cy - 4}" text-anchor="middle" font-size="20" font-weight="700" fill="#0F172A">${total}</text>
+        <text x="${cx}" y="${cy + 14}" text-anchor="middle" font-size="11" fill="#64748B">分钟/天</text>
+      `;
+
+      svg.innerHTML = paths + centerText;
+
+      svg.querySelectorAll('path').forEach(path => {
+        path.addEventListener('mouseenter', (e) => {
+          path.style.opacity = '0.85';
+          path.style.transform = 'scale(1.03)';
+          tooltip.textContent = `${path.dataset.label}: ${path.dataset.mins} 分钟/天`;
+          tooltip.style.opacity = '1';
+          const rect = svg.parentElement.getBoundingClientRect();
+          tooltip.style.left = `${e.clientX - rect.left}px`;
+          tooltip.style.top = `${e.clientY - rect.top}px`;
         });
-      }
+        path.addEventListener('mousemove', (e) => {
+          const rect = svg.parentElement.getBoundingClientRect();
+          tooltip.style.left = `${e.clientX - rect.left}px`;
+          tooltip.style.top = `${e.clientY - rect.top}px`;
+        });
+        path.addEventListener('mouseleave', () => {
+          path.style.opacity = '1';
+          path.style.transform = 'scale(1)';
+          tooltip.style.opacity = '0';
+        });
+      });
     }
 
     // ==================== RENDER SECTIONS ====================
@@ -698,36 +1847,24 @@
       const grid = document.getElementById('language-grid');
       const filtered = LANGUAGES.filter(l => currentLangFilter === 'all' || l.tier === currentLangFilter);
       grid.innerHTML = filtered.map(l => `
-        <article class="bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-sm card-hover flex flex-col justify-between">
+        <article class="card lang-card card-hover">
           <div>
-            <div class="flex items-center justify-between gap-2 mb-3">
-              <span class="px-2.5 py-0.5 rounded-md text-xs font-semibold border ${l.badgeClass}">${l.badge}</span>
-              <span class="text-xs font-mono font-bold text-slate-400">${l.rank}</span>
+            <div class="lang-top">
+              <span class="badge ${l.badgeClass}">${l.badge}</span>
+              <span class="lang-rank">${l.rank}</span>
             </div>
-            <h3 class="text-lg font-bold text-slate-900">${l.name}</h3>
-            <p class="text-xs text-indigo-600 font-medium mt-1">${l.targetMode}</p>
+            <h3 class="lang-name">${l.name}</h3>
+            <p class="lang-mode">${l.targetMode}</p>
 
-            <dl class="mt-4 space-y-2.5 text-xs text-slate-600">
-              <div>
-                <dt class="font-semibold text-slate-800 inline">学习目的：</dt>
-                <dd class="inline">${l.purpose}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-slate-800 inline">推荐路径：</dt>
-                <dd class="inline">${l.path}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-slate-800 inline">积累方式：</dt>
-                <dd class="inline">${l.accumulation}</dd>
-              </div>
-              <div>
-                <dt class="font-semibold text-slate-800 inline">目标原版内容：</dt>
-                <dd class="inline">${l.originals}</dd>
-              </div>
+            <dl class="lang-dl">
+              <div><dt>学习目的：</dt><dd>${l.purpose}</dd></div>
+              <div><dt>推荐路径：</dt><dd>${l.path}</dd></div>
+              <div><dt>积累方式：</dt><dd>${l.accumulation}</dd></div>
+              <div><dt>目标原版内容：</dt><dd>${l.originals}</dd></div>
             </dl>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 bg-slate-50/70 -mx-5 -mb-5 sm:-mx-6 sm:-mb-6 px-5 py-3 sm:px-6 rounded-b-2xl text-xs text-slate-700">
-            <strong class="text-slate-900">学习优势：</strong>${l.advantage}
+          <div class="lang-adv">
+            <strong style="color:var(--text);">学习优势：</strong>${l.advantage}
           </div>
         </article>
       `).join('');
@@ -738,23 +1875,23 @@
       grid.innerHTML = SCIENCES.map(s => {
         const doneCount = s.stages.filter(st => state.scienceChecked[st.key]).length;
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex flex-col justify-between">
+          <div class="card science-card">
             <div>
-              <div class="flex items-center justify-between mb-3">
-                <div class="w-9 h-9 rounded-xl border flex items-center justify-center ${s.color}">
-                  <i data-lucide="${s.icon}" class="w-4 h-4"></i>
+              <div class="science-head">
+                <div class="science-icon" style="${s.iconStyle}">
+                  ${SCIENCE_ICONS[s.id]}
                 </div>
-                <span class="text-xs font-semibold text-slate-400">${doneCount} / ${s.stages.length} 阶段</span>
+                <span class="science-count">${doneCount} / ${s.stages.length} 阶段</span>
               </div>
-              <h3 class="text-lg font-bold text-slate-900">${s.name}</h3>
-              <p class="text-xs text-slate-500 mt-1 mb-4">${s.role}</p>
-              <div class="space-y-2">
+              <h3 class="lang-name">${s.name}</h3>
+              <p class="science-role">${s.role}</p>
+              <div class="stage-list">
                 ${s.stages.map(st => {
                   const checked = !!state.scienceChecked[st.key];
                   return `
-                    <label class="flex items-start gap-2.5 p-2 rounded-lg hover:bg-slate-50 cursor-pointer transition text-xs">
-                      <input type="checkbox" data-sci="${st.key}" ${checked ? 'checked' : ''} class="sci-cb mt-0.5 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500 cursor-pointer" />
-                      <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700'}">${st.label}</span>
+                    <label class="stage-label">
+                      <input type="checkbox" data-sci="${st.key}" ${checked ? 'checked' : ''} class="sci-cb" />
+                      <span class="${checked ? 'line-done' : ''}" style="${checked ? '' : 'color:var(--text-secondary);'}">${st.label}</span>
                     </label>
                   `;
                 }).join('')}
@@ -763,7 +1900,6 @@
           </div>
         `;
       }).join('');
-      if (window.lucide) lucide.createIcons();
     }
 
     let currentCsCat = 'all';
@@ -772,23 +1908,23 @@
       const filtered = CS_COURSES.filter(c => currentCsCat === 'all' || c.cat === currentCsCat);
 
       const statusConfig = {
-        todo: { label: '待学习', cls: 'bg-slate-100 text-slate-600 hover:bg-slate-200' },
-        doing: { label: '学习中', cls: 'bg-amber-100 text-amber-800 hover:bg-amber-200' },
-        done: { label: '已通过', cls: 'bg-emerald-100 text-emerald-800 hover:bg-emerald-200' }
+        todo: { label: '待学习', cls: 'status-todo' },
+        doing: { label: '学习中', cls: 'status-doing' },
+        done: { label: '已通过', cls: 'status-done' }
       };
 
       tbody.innerHTML = filtered.map(c => {
         const st = state.csStatus[c.code] || 'todo';
         const cfg = statusConfig[st];
         return `
-          <tr class="hover:bg-slate-50/70 transition">
-            <td class="py-3 px-4 font-mono text-xs text-slate-500 whitespace-nowrap">${c.code}</td>
-            <td class="py-3 px-4 font-semibold text-slate-900">${c.name}</td>
-            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs bg-slate-100 text-slate-600 whitespace-nowrap">${c.catLabel}</span></td>
-            <td class="py-3 px-4 text-center font-medium text-slate-700">${c.credits > 0 ? c.credits : '—'}</td>
-            <td class="py-3 px-4 text-xs text-slate-500">${c.note}</td>
-            <td class="py-3 px-4 text-right">
-              <button type="button" data-code="${c.code}" class="cs-status-btn px-2.5 py-1 rounded-md text-xs font-semibold transition cursor-pointer ${cfg.cls}">
+          <tr>
+            <td class="course-code">${c.code}</td>
+            <td class="font-semibold">${c.name}</td>
+            <td><span class="course-cat">${c.catLabel}</span></td>
+            <td class="text-center" style="color:var(--text-secondary);font-weight:500;">${c.credits > 0 ? c.credits : '—'}</td>
+            <td style="font-size:12px;color:var(--text-muted);">${c.note}</td>
+            <td class="text-right">
+              <button type="button" data-code="${c.code}" class="cs-status-btn ${cfg.cls}">
                 ${cfg.label}
               </button>
             </td>
@@ -796,9 +1932,8 @@
         `;
       }).join('');
 
-      // Compute total credits from 14 core courses (exclude extra加考)
       const earned = CS_COURSES
-        .filter(c => c.cat !== 'extra' && (state.csStatus[c.code] === 'done'))
+        .filter(c => c.cat !== 'extra' && state.csStatus[c.code] === 'done')
         .reduce((sum, c) => sum + c.credits, 0);
       const pct = Math.min(100, Math.round((earned / 74) * 100));
       document.getElementById('cs-progress-text').textContent = `${earned} / 74 学分 (${pct}%)`;
@@ -813,17 +1948,17 @@
       grid.innerHTML = filtered.map(d => {
         const checked = !!state.devChecked[d.id];
         return `
-          <div class="bg-white rounded-2xl border ${checked ? 'border-sky-300 bg-sky-50/20' : 'border-slate-200'} p-5 shadow-sm card-hover flex flex-col justify-between">
+          <div class="card dev-card card-hover ${checked ? 'mastered' : ''}">
             <div>
-              <div class="flex items-center justify-between gap-2 mb-2.5">
-                <span class="px-2 py-0.5 rounded text-[11px] font-semibold bg-sky-50 text-sky-700">${d.groupLabel}</span>
-                <label class="inline-flex items-center gap-1.5 cursor-pointer text-xs font-medium text-slate-600">
-                  <input type="checkbox" data-dev-id="${d.id}" ${checked ? 'checked' : ''} class="dev-cb rounded border-slate-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+              <div class="dev-top">
+                <span class="dev-tag">${d.groupLabel}</span>
+                <label class="dev-check">
+                  <input type="checkbox" data-dev-id="${d.id}" ${checked ? 'checked' : ''} class="dev-cb" />
                   <span>${checked ? '已掌握' : '计划中'}</span>
                 </label>
               </div>
-              <h3 class="text-base font-bold text-slate-900">${d.name}</h3>
-              <p class="text-xs text-slate-600 mt-2 leading-relaxed">${d.desc}</p>
+              <h3 class="dev-name">${d.name}</h3>
+              <p class="dev-desc">${d.desc}</p>
             </div>
           </div>
         `;
@@ -835,7 +1970,6 @@
 
     // ==================== EVENT BINDINGS ====================
     function setupEvents() {
-      // Time slider & mode
       document.getElementById('time-slider').addEventListener('input', (e) => {
         state.dailyMinutes = Number(e.target.value);
         saveState();
@@ -850,20 +1984,14 @@
         });
       });
 
-      // Language filter
       document.querySelectorAll('.lang-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentLangFilter = btn.dataset.filter;
-          document.querySelectorAll('.lang-filter-btn').forEach(b => {
-            b.classList.toggle('tab-active', b === btn);
-            b.classList.toggle('bg-white', b !== btn);
-            b.classList.toggle('text-slate-600', b !== btn);
-          });
+          document.querySelectorAll('.lang-filter-btn').forEach(b => b.classList.toggle('tab-active', b === btn));
           renderLanguages();
         });
       });
 
-      // Science checkboxes (event delegation)
       document.getElementById('science-grid').addEventListener('change', (e) => {
         if (e.target.classList.contains('sci-cb')) {
           state.scienceChecked[e.target.dataset.sci] = e.target.checked;
@@ -872,15 +2000,10 @@
         }
       });
 
-      // CS filters & status toggle
       document.querySelectorAll('.cs-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentCsCat = btn.dataset.cat;
-          document.querySelectorAll('.cs-filter-btn').forEach(b => {
-            b.classList.toggle('tab-active', b === btn);
-            b.classList.toggle('bg-white', b !== btn);
-            b.classList.toggle('text-slate-600', b !== btn);
-          });
+          document.querySelectorAll('.cs-filter-btn').forEach(b => b.classList.toggle('tab-active', b === btn));
           renderCsCourses();
         });
       });
@@ -896,15 +2019,10 @@
         renderCsCourses();
       });
 
-      // Dev filters & checkboxes
       document.querySelectorAll('.dev-filter-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           currentDevGroup = btn.dataset.dev;
-          document.querySelectorAll('.dev-filter-btn').forEach(b => {
-            b.classList.toggle('tab-active', b === btn);
-            b.classList.toggle('bg-white', b !== btn);
-            b.classList.toggle('text-slate-600', b !== btn);
-          });
+          document.querySelectorAll('.dev-filter-btn').forEach(b => b.classList.toggle('tab-active', b === btn));
           renderDevTechs();
         });
       });
@@ -917,15 +2035,12 @@
         }
       });
 
-      // Reset modal
       const modalReset = document.getElementById('modal-reset');
       document.getElementById('btn-reset-progress').addEventListener('click', () => {
-        modalReset.classList.remove('hidden');
-        modalReset.classList.add('flex');
+        modalReset.classList.add('open');
       });
       document.getElementById('btn-cancel-reset').addEventListener('click', () => {
-        modalReset.classList.add('hidden');
-        modalReset.classList.remove('flex');
+        modalReset.classList.remove('open');
       });
       document.getElementById('btn-do-reset').addEventListener('click', () => {
         state = JSON.parse(JSON.stringify(defaultState));
@@ -934,8 +2049,7 @@
         renderScience();
         renderCsCourses();
         renderDevTechs();
-        modalReset.classList.add('hidden');
-        modalReset.classList.remove('flex');
+        modalReset.classList.remove('open');
       });
     }
 
@@ -948,7 +2062,6 @@
       renderCsCourses();
       renderDevTechs();
       setupEvents();
-      if (window.lucide) lucide.createIcons();
     });
   </script>
 </body>
